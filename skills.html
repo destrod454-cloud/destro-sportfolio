@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destro Portfolio - Skills</title>
+<style>
+/* RESET & BASE */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg,#0b001a,#2a0066,#4500a0);
+  min-height:100vh; overflow-x:hidden;
+}
+
+/* HEADER */
+header {
+  position:fixed; top:0; width:100%; height:70px;
+  background: rgba(20,20,40,0.6); backdrop-filter: blur(14px);
+  display:flex; justify-content:space-between; align-items:center;
+  padding:0 50px; z-index:100; border-bottom:1px solid rgba(255,255,255,0.1);
+}
+header .logo {
+  font-size:1.8rem; font-weight:700;
+  background: linear-gradient(90deg,#ff00aa,#00e1ff);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+nav ul { display:flex; list-style:none; gap:30px; }
+nav ul li a { color:#eee; text-decoration:none; font-weight:500; transition:0.3s; }
+nav ul li a:hover { color:#00e1ff; }
+
+/* HAMBURGER */
+.hamburger {
+  display:none; flex-direction:column; justify-content:space-between; width:25px; height:18px;
+  cursor:pointer; transition:0.4s ease;
+}
+.hamburger span { display:block; height:3px; background:#fff; border-radius:3px; transition:0.4s ease; }
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translateY(8px); }
+.hamburger.open span:nth-child(2) { opacity:0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translateY(-8px); }
+
+/* SIDE MENU */
+.side-menu {
+  position:fixed; top:0; right:-260px; width:260px; height:100%;
+  background: rgba(20,20,40,0.9); backdrop-filter: blur(16px);
+  transition:0.4s ease; padding:100px 30px; display:flex; flex-direction:column; gap:30px;
+  z-index:200; box-shadow:-5px 0 20px rgba(0,0,0,0.3);
+}
+.side-menu.active { right:0; }
+.side-menu a { color:#fff; text-decoration:none; font-size:1.1rem; font-weight:500; transition:0.3s; }
+.side-menu a:hover { color:#00e1ff; }
+
+/* OVERLAY */
+.overlay {
+  position:fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(3px); display:none; z-index:150;
+}
+.overlay.active { display:block; }
+
+/* MAIN CONTENT */
+.main { padding-top:120px; max-width:900px; margin:auto; text-align:center; }
+.main h1 {
+  font-size:2.8rem; margin-bottom:40px;
+  background: linear-gradient(90deg,#ffffff,#aabfff);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+
+/* SKILLS GRID */
+.skills-grid {
+  display:grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap:32px;
+}
+
+/* SKILL CARD */
+.skill-card {
+  background: rgba(255,255,255,0.08); backdrop-filter: blur(15px);
+  border:1px solid rgba(255,255,255,0.15); border-radius:18px;
+  padding:25px 20px; box-shadow:0 0 20px rgba(0,0,0,0.3);
+  transition:0.4s; position:relative; overflow:hidden;
+}
+.skill-card:hover { transform: translateY(-8px); box-shadow:0 0 40px rgba(0,0,0,0.4); }
+.skill-card h3 { margin-bottom:18px; text-align:left; color:#fff; }
+
+/* PROGRESS BAR */
+.progress { background: rgba(255,255,255,0.1); border-radius:6px; height:12px; overflow:hidden; position:relative; }
+.progress-bar { height:100%; width:0; border-radius:6px; box-shadow:0 0 10px rgba(255,255,255,0.2); transition: width 1.2s ease; }
+.percent-label { position:absolute; right:10px; top:50%; transform:translateY(-50%); font-size:0.75em; color:#000; font-weight:bold; }
+
+/* FOOTER */
+footer { text-align:center; margin-top:100px; padding:16px; background: rgba(20,20,40,0.8);
+  color:#fff; border-top:1px solid rgba(255,255,255,0.1); backdrop-filter:blur(10px); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  header { padding:0 25px; }
+  nav ul { display:none; }
+  .hamburger { display:flex; }
+  .main h1 { font-size:2rem; }
+
+  /* Mobile Skills Grid */
+  .main { padding:120px 15px 40px; }
+  .skills-grid { grid-template-columns: 1fr; gap:20px; }
+  .skill-card { width: 85%; margin:0 auto; max-width:320px; }
+
+  /* Mobile Side Menu */
+  .side-menu {
+    width:210px; padding:90px 25px; top:0%; right:-250px; height:100%;
+     background: rgba(20,20,40,0.92); backdrop-filter:blur(18px);
+    box-shadow:-4px 0 25px rgba(0,0,0,0.5);
+  }
+  .side-menu.active { right:3px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Destro</div>
+  <nav>
+    <ul>
+      <li><a href="front.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="side-menu" id="sideMenu">
+  <a href="front.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="projects.html">Projects</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section class="main">
+  <h1>My Skills</h1>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h3>HTML</h3>
+      <div class="progress"><div class="progress-bar" data-percentage="90" data-color="#e34c26"></div></div>
+    </div>
+    <div class="skill-card">
+      <h3>CSS</h3>
+      <div class="progress"><div class="progress-bar" data-percentage="85" data-color="#264de4"></div></div>
+    </div>
+    <div class="skill-card">
+      <h3>JavaScript</h3>
+      <div class="progress"><div class="progress-bar" data-percentage="80" data-color="#f0db4f"></div></div>
+    </div>
+    <div class="skill-card">
+      <h3>Python</h3>
+      <div class="progress"><div class="progress-bar" data-percentage="75" data-color="#306998"></div></div>
+    </div>
+    <div class="skill-card">
+      <h3>PLT</h3>
+      <div class="progress"><div class="progress-bar" data-percentage="70" data-color="#ff0000"></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 Destro. All rights reserved.</footer>
+
+<script>
+// Animate progress bars with percentages
+const bars = document.querySelectorAll('.progress-bar');
+bars.forEach(bar => {
+  const target = parseInt(bar.getAttribute('data-percentage'));
+  const color = bar.getAttribute('data-color') || '#ff0000';
+  bar.style.background = `linear-gradient(90deg, ${color}, #ffffff50)`;
+
+  const label = document.createElement('span');
+  label.classList.add('percent-label');
+  bar.parentElement.appendChild(label);
+
+  let width = 0;
+  const interval = setInterval(() => {
+    if(width >= target) clearInterval(interval);
+    else {
+      width++;
+      bar.style.width = width + '%';
+      label.textContent = width + '% completed';
+    }
+  },15);
+});
+
+// Hamburger menu toggle + overlay
+const hamburger = document.getElementById('hamburger');
+const sideMenu = document.getElementById('sideMenu');
+const overlay = document.getElementById('overlay');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  sideMenu.classList.toggle('active');
+  overlay.classList.toggle('active');
+});
+overlay.addEventListener('click', () => {
+  hamburger.classList.remove('open');
+  sideMenu.classList.remove('active');
+  overlay.classList.remove('active');
+});
+</script>
+
+</body>
+</html>

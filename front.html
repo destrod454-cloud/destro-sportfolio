@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destro Portfolio - Home</title>
+<style>
+/* ===============================
+   RESET & BASE
+=================================*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0b001a, #2a0066, #4500a0);
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===============================
+   HEADER
+=================================*/
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 70px;
+  background: rgba(20, 20, 40, 0.6);
+  backdrop-filter: blur(14px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 50px;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+header .logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ff00aa, #00e1ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Desktop Nav */
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+nav ul li a {
+  text-decoration: none;
+  color: #eee;
+  font-weight: 500;
+  transition: 0.3s;
+}
+nav ul li a:hover {
+  color: #00e1ff;
+}
+
+/* ===============================
+   HAMBURGER ICON
+=================================*/
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 25px;
+  height: 18px;
+  cursor: pointer;
+  z-index: 300;
+}
+.hamburger span {
+  display: block;
+  height: 3px;
+  background: #fff;
+  border-radius: 3px;
+  transition: 0.3s ease;
+}
+
+/* When active (menu open) */
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ===============================
+   SIDE MENU
+=================================*/
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -260px;
+  width: 250px;
+  height: 100%;
+  background: rgba(20, 20, 40, 0.95);
+  backdrop-filter: blur(16px);
+  transition: right 0.4s ease;
+  padding: 100px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  z-index: 200;
+}
+.side-menu a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: 0.3s;
+}
+.side-menu a:hover {
+  color: #00e1ff;
+}
+.side-menu.active {
+  right: 0;
+}
+
+/* Overlay behind menu */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 150;
+}
+.overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ===============================
+   MAIN SECTION
+=================================*/
+.main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  position: relative;
+  text-align: center;
+  padding-top: 70px;
+  overflow: hidden;
+}
+
+/* Glowing Background Orbs */
+.light {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.6;
+  animation: float 12s ease-in-out infinite alternate;
+}
+.light:nth-child(1) {
+  width: 400px;
+  height: 400px;
+  top: 10%;
+  left: 15%;
+  background: #ff0095;
+  animation-delay: 0s;
+}
+.light:nth-child(2) {
+  width: 500px;
+  height: 500px;
+  bottom: 5%;
+  right: 10%;
+  background: #00b3ff;
+  animation-delay: 3s;
+}
+.light:nth-child(3) {
+  width: 350px;
+  height: 350px;
+  top: 40%;
+  right: 40%;
+  background: #ffae00;
+  animation-delay: 5s;
+}
+@keyframes float {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-40px) scale(1.1); }
+}
+
+/* ===============================
+   PROFILE CARD
+=================================*/
+.profile-card {
+  position: relative;
+  z-index: 10;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 40px 60px;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.3);
+  transition: all 0.4s ease;
+}
+.profile-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 40px rgba(0,0,0,0.4);
+}
+.profile-card img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+  border: 3px solid rgba(255,255,255,0.5);
+}
+.profile-card h3 {
+  font-size: 1.7rem;
+  margin-bottom: 8px;
+}
+.profile-card p {
+  color: #ccc;
+}
+
+/* ===============================
+   HERO TEXT
+=================================*/
+.hero-text {
+  margin-top: 40px;
+  z-index: 10;
+  position: relative;
+}
+.hero-text h1 {
+  font-size: 3rem;
+  background: linear-gradient(90deg, #ffffff, #aabfff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeIn 1.5s ease both;
+}
+.hero-text p {
+  font-size: 1.2rem;
+  margin: 20px 0;
+  color: #ddd;
+  animation: fadeIn 2s ease both;
+}
+.hero-text .btn {
+  display: inline-block;
+  background: linear-gradient(90deg, #ff0095, #00d9ff);
+  padding: 12px 32px;
+  border-radius: 30px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  animation: fadeIn 2.5s ease both;
+}
+.hero-text .btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #00d9ff, #ff0095);
+}
+
+/* ===============================
+   ANIMATIONS
+=================================*/
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===============================
+   RESPONSIVE
+=================================*/
+@media (max-width: 768px) {
+  header {
+    padding: 0 25px;
+  }
+  nav ul {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
+  .hero-text h1 {
+    font-size: 2rem;
+  }
+  .profile-card {
+    padding: 25px 30px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">D-Tech</div>
+
+  <!-- Desktop Navigation -->
+  <nav>
+    <ul>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hamburger Icon -->
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</header>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay"></div>
+
+<!-- Side Menu -->
+<div class="side-menu" id="sideMenu">
+  <a href="skills.html">Skills</a>
+  <a href="about.html">About</a>
+  <a href="projects.html">Projects</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- Main Section -->
+<section class="main">
+  <!-- Animated Lights -->
+  <div class="light"></div>
+  <div class="light"></div>
+  <div class="light"></div>
+
+  <!-- Profile Card -->
+  <div class="profile-card">
+    <img src="file_00000000db7461f4b5f25e69041858ce.png" alt="Destro Avatar">
+    <h3>D-Tech</h3>
+    <p>Frontend Developer & Designer</p>
+  </div>
+
+  <!-- Hero Text -->
+  <div class="hero-text">
+    <h1>Hello, I'm Destro</h1>
+    <p>Designing sleek, high-performance web interfaces.</p>
+    <a href="projects.html" class="btn">Explore Projects</a>
+  </div>
+</section>
+
+<script>
+// ===============================
+// Mobile Menu Toggle with Overlay
+// ===============================
+const hamburger = document.getElementById('hamburger');
+const sideMenu = document.getElementById('sideMenu');
+const overlay = document.getElementById('overlay');
+
+hamburger.addEventListener('click', () => {
+  sideMenu.classList.toggle('active');
+  overlay.classList.toggle('active');
+  hamburger.classList.toggle('open');
+});
+
+overlay.addEventListener('click', () => {
+  sideMenu.classList.remove('active');
+  overlay.classList.remove('active');
+  hamburger.classList.remove('open');
+});
+</script>
+
+</body>
+</html>
